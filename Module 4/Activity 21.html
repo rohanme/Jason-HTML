@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            My Magic World
+        </title>
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    </head>
+    <body>
+        <div class="container p-4">
+            <h1 class="mb-1">My Magic World!</h1>
+            <p class="text-muted">Discover the types,find, and errors in this program!
+            </p>
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h3 class="card-title">The type of data</h3>
+                    <button onclick="checktype()" class="btn btn-warning">Check Type</button>
+                    <div id="typeresult" class="box">Press the button to reveal the types of data</div>
+                </div>
+            </div>
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h3 class="card-title">Switch the types</h3>
+                    <input id="number"class="form-control" placeholder="Type any number Here!">
+                    <button onclick="tostr()" class="btn btn-warning">Turn into string</button>
+                      <button onclick="tonum()" class="btn btn-warning">Turn into number</button>
+                      <div id="conresult" class="box">Type a number and click on the buttons to see the type conversion</div>
+                </div>
+            </div>
+            <div class="card mb-4">
+        <div class="card-body>">
+            <h3 class="card-title">Catch the Error</h3>
+            <input id="divin" class="form-control" placeholder="type a number or a string">
+            <button class="btn btn-warning" onclick="trysafe()">Click Me to try!</button>
+            <div id="result" class="box">Press the button above to get result</div>
+        </div>
+            </div>
+        </div>
+        
+        <script>
+        function checktype()
+        {
+            document.getElementById("typeresult").innerHTML = 
+            "value 43 -- type : " + typeof 43 + "\n"+
+            "value 'Alex' -- type : " + typeof 'Alex';
+        }
+     function tostr()
+
+     {
+        var v=document.getElementById("number").value;
+        document.getElementById("conresult").innerHTML = "typeof value is :" + typeof String(v);
+
+     }
+          function tonum()
+
+     {
+        var v=document.getElementById("number").value;
+        document.getElementById("conresult").innerHTML = "typeof value is :" + typeof Number(v);
+
+     }
+     function trysafe()
+     {
+        try
+        {
+            var n = document.getElementById("divin").value;
+            if(n==="" || isNaN(n))
+        {
+            throw "that is not a number";
+        }
+        document.getElementById("result").innerHTML = "it is a number - well done";
+    }
+        catch(err)
+        {
+            document.getElementById("result").innerHTML = "Error: " + err;
+        }
+     }
+        </script>
+    </body>
+</html>
