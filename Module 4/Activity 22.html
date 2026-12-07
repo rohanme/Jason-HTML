@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            My Delivery Tracker
+        </title>
+    </head>
+    <body>
+        <h1> My Delivery Tracker </h1>
+        <button onclick="saveorder()">Save Order</button>
+        <button onclick="startdelivery()">Start Delivery</button>
+        <div>JSON Text :<span id="JSONText"></span></div> 
+        <div>Item : <span id="Item"></span></div>
+        <div> Price : <span id="Price"></span></div>
+        <div>Status : <span id="Status"></span></div>
+        <div>Result : <span id="Result"></span></div>
+        <script>
+        let order = {
+            item: "Chicken Curry",
+            Price: 4,
+            shop: "Jason's tasty curry"       
+        };
+        function saveorder()
+        {
+            let JSONText = JSON.stringify(order);
+            let myorder = JSON.parse(JSONText);
+            document.getElementById("JSONText").innerHTML = JSONText;
+            document.getElementById("Item").innerHTML = myorder.item;
+            document.getElementById("Price").innerHTML = "$" + myorder.Price;
+            }
+            
+function delay(ms){
+                return new Promise(function(resolve){
+                    setTimeout(resolve,ms);
+                });
+        }
+        async function startdelivery(){
+            document.getElementById("Status").innerHTML = "Order Received";
+            document.getElementById("Result").innerHTML = "";
+         setTimeout(function(){
+            document.getElementById("Status").innerHTML = "Greatness in progress";
+        }, 1000);   
+            await delay(3000);
+            document.getElementById("Status").innerHTML = "Order is out for delivery!";
+            await delay(5000);
+            document.getElementById("Result").innerHTML = "Your food has been delivered!";
+        }
+        </script>
+    </body>
+</html>
