@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Daily Task Organizer</title>
+  <link rel="stylesheet" href="https://bootstrapcdn.com">
+</head>
+
+<body>
+<div class="container py-4">
+
+  <h1 class="mb-4">Daily Task Organizer</h1>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <h3 class="card-title">Daily Tasks</h3>
+
+      <button class="btn btn-primary mr-2" onclick="sortAZ()">Sort A to Z</button>
+      <button class="btn btn-primary" onclick="sortZA()">Sort Z to A</button>
+
+      <div id="taskResult" class="p-3 mt-3 border rounded"></div>
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <h3 class="card-title">Task Times</h3>
+
+      <button class="btn btn-primary mr-2" onclick="sortShortest()">Shortest First</button>
+      <button class="btn btn-primary" onclick="sortLongest()">Longest First</button>
+
+      <div id="timeResult" class="p-3 mt-3 border rounded"></div>
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <h3 class="card-title">Labelled Task Times</h3>
+
+      <button class="btn btn-primary" onclick="addLabel()">Add Minutes Label</button>
+
+      <div id="labelResult" class="p-3 mt-3 border rounded"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  var tasks = ["Homework", "Breakfast", "Exercise", "Reading", "Packing Bag"];
+  var minutes = [ 30, 15, 20, 25, 10 ];
+
+  document.getElementById("taskResult").innerHTML = tasks;
+  document.getElementById("timeResult").innerHTML = minutes;
+
+  function sortAZ() {
+    tasks.sort();
+    document.getElementById("taskResult").innerHTML = tasks;
+  }
+
+  function sortZA() {
+    tasks.sort();
+    tasks.reverse();
+    document.getElementById("taskResult").innerHTML = tasks;
+  }
+
+  function sortShortest() {
+    minutes.sort(function(a, b) { return a - b; });
+    document.getElementById("timeResult").innerHTML = minutes;
+  }
+
+  function sortLongest() {
+    minutes.sort(function(a, b) { return b - a; });
+    document.getElementById("timeResult").innerHTML = minutes;
+  }
+
+  function addLabel() {
+    var labelledMinutes = minutes.map(function(time) { return time + " minutes"; });
+    document.getElementById("labelResult").innerHTML = labelledMinutes;
+  }
+</script>
+
+</body>
+</html>
