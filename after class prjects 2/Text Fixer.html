@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Text Fixer Tool</title>
+  <link rel="stylesheet" href="https://bootstrapcdn.com">
+  <style>
+    h1 { color: blue; }
+    .box { background-color: lightgray; padding: 10px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Text Fixer Tool</h1>
+
+  <div class="card">
+    <div class="card-body">
+      <button class="btn btn-primary" onclick="checkTypes()">Check Types</button>
+      <div id="typeResult" class="box"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <button class="btn btn-primary" onclick="convertTypes()">Convert Types</button>
+      <div id="convertResult" class="box"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <button class="btn btn-primary" onclick="replaceText()">Replace Text</button>
+      <div id="replaceResult" class="box"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <button class="btn btn-primary" onclick="catchError()">Catch Error</button>
+      <div id="errorResult" class="box"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function checkTypes() {
+    var name = "Alex";
+    var score = 95;
+    var passed = true;
+
+    document.getElementById("typeResult").innerHTML =
+      typeof name + "<br>" +
+      typeof score + "<br>" +
+      typeof passed;
+  }
+
+  function convertTypes() {
+    var num = Number("88");
+    var text = String(12);
+
+    document.getElementById("convertResult").innerHTML =
+      num + " - " + typeof num + "<br>" +
+      text + " - " + typeof text;
+  }
+
+  function replaceText() {
+    var sentence = "I like maths because maths is fun.";
+    var changed = sentence.replace("maths", "coding");
+
+    document.getElementById("replaceResult").innerHTML =
+      sentence + "<br>" +
+      changed;
+  }
+
+  function catchError() {
+    try {
+      var x = notDefinedVar + 1;
+    } catch (error) {
+      document.getElementById("errorResult").innerHTML = error.message;
+    }
+  }
+</script>
+
+</body>
+</html>
