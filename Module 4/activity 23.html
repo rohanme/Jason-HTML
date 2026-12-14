@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            Lucky Draw
+        </title>
+        <style>
+            input
+            {
+                width:250px;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Lucky Draw</h1>
+        <p>Enter your name and guess a number!</p>
+        <input type="text" id="name" placeholder="Please Enter your name" required>
+        <p id="msg-name"></p>
+        <br>
+         <input type="number" id="number" placeholder="Please Enter your guess between 1-5" min="1" max="5"required>
+         <p id="msg-number"></p>
+         <br>
+         <button onclick="checkguess()">Try my luck!</button>
+         <p id="result"></p>
+         <p id="timer"></p>
+<script>
+    var seconds=0;
+
+    setInterval(function(){
+        seconds=seconds+1;
+        document.getElementById("timer").innerHTML="You have spent " + seconds + " seconds on this page"
+    },1000);
+
+    function checkguess()
+    {
+        var name=document.getElementById("name").value;
+          var number=document.getElementById("number").value;
+          var okay=true;
+          if(name=="")
+          {
+            document.getElementById("msg-name").textContent="Please Provide your name!";
+            document.getElementById("msg-name").style.color="red";
+            okay=false;
+          }
+                if(number=="")
+          {
+            document.getElementById("msg-number").textContent="Please Provide your guess!";
+            document.getElementById("msg-number").style.color="red";
+            okay=false;
+          }
+          if(okay==true)
+          {
+            var lucky=Math.floor(Math.random()*5)+1;
+        if(number==lucky)
+        {
+            document.getElementById("result").textContent="Congratulations your guess is right!"
+            document.getElementById("result").style.color="green";
+        }
+        else
+        {
+            document.getElementById("result").textContent="Nice try but it's wrong better luck next time! The correct lucky number was " + lucky;
+            document.getElementById("result").style.color="red";
+        }
+          }
+    }
+</script>
+    </body>
+
+</html>
