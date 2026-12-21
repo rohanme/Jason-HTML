@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Event Registration</title>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Event Registration</h1>
+
+    <form id="eventForm">
+      <label for="studentName">Name:</label>
+      <input type="text" id="studentName" required minlength="3">
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" required>
+
+      <label for="age">Age:</label>
+      <input type="number" id="age" required min="10" max="18">
+
+      <label for="eventSelect">Select Event:</label>
+      <select id="eventSelect" required>
+        <option value="">-- Choose an event --</option>
+        <option value="Science Fair">Science Fair</option>
+        <option value="Coding Club">Coding Club</option>
+        <option value="Art Show">Art Show</option>
+      </select>
+
+      <button type="button" onclick="register()">Register</button>
+    </form>
+
+    <div id="feedback">Waiting for registration...</div>
+  </div>
+
+  <script>
+    function register() {
+      let form = document.getElementById("eventForm");
+      let feedback = document.getElementById("feedback");
+
+      try {
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          throw "Please fill out all fields properly.";
+        }
+
+        let name = document.getElementById("studentName").value;
+        let email = document.getElementById("email").value;
+        let age = Number(document.getElementById("age").value);
+        let selectedEvent = document.getElementById("eventSelect").value;
+
+        if (name.length < 3) {
+          throw "Name must be at least 3 characters.";
+        }
+
+        if (age < 10 || age > 18) {
+          throw "Age must be between 10 and 18.";
+        }
+
+        if (selectedEvent === "") {
+          throw "Please select an event.";
+        }
+
+        feedback.className = "";
+        feedback.innerHTML = "Processing registration...";
+
+        setTimeout(function() {
+          let passNumber = Math.floor(Math.random() * 9000) + 1000;
+          feedback.className = "success";
+          feedback.innerHTML =
+            "Registration Successful!<br>" +
+            "Name: " + name + "<br>" +
+            "Email: " + email + "<br>" +
+            "Age: " + age + "<br>" +
+            "Event: " + selectedEvent + "<br>" +
+            "Event Pass Number: " + passNumber;
+        }, 2000);
+
+      } catch (error) {
+        feedback.className = "error";
+        feedback.innerHTML = "Error: " + error;
+      }
+    }
+  </script>
+
+</body>
+</html>
